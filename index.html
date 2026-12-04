@@ -100,6 +100,24 @@ h1 em{font-style:italic;color:var(--gold-bright);}
 .feature h3{margin:0 0 5px;font-size:1.02rem;font-weight:600;letter-spacing:-.01em;}
 .feature p{margin:0;color:var(--ink-dim);font-size:.94rem;max-width:520px;}
 
+/* ---------- Section: Trade-offs / Limitations ---------- */
+.tradeoffs{padding:8px 0 24px;}
+.tradeoffs h2{font-weight:500;font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em;}
+.tradeoffs > p{color:var(--ink-dim);margin:0 0 24px;font-size:1rem;max-width:560px;}
+.tradeoff{
+  display:grid;grid-template-columns:34px 1fr;gap:18px;
+  padding:22px 0;border-top:1px solid var(--rule-soft);
+}
+.tradeoff:last-child{border-bottom:1px solid var(--rule-soft);}
+.tradeoff-icon{color:var(--gold-dim);margin-top:2px;}
+.tradeoff h3{margin:0 0 5px;font-size:1.02rem;font-weight:600;letter-spacing:-.01em;}
+.tradeoff p{margin:0;color:var(--ink-dim);font-size:.94rem;max-width:520px;}
+.tradeoff code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;
+  background:rgba(202,163,58,.1);border:1px solid var(--rule-soft);
+  padding:1px 5px;border-radius:4px;color:var(--gold-bright);
+}
+
 /* ---------- Quote ---------- */
 .quote-section{padding:76px 0;text-align:center;}
 blockquote{
@@ -138,6 +156,7 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
   .cta-section{padding:0 0 64px;}
   .privacy-head{flex-direction:column;}
   .feature{grid-template-columns:28px 1fr;gap:12px;}
+  .tradeoff{grid-template-columns:28px 1fr;gap:12px;}
 }
 </style>
 </head>
@@ -208,6 +227,42 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
           <h3>Built-in ad blocker</h3>
           <p>Ads and trackers are blocked by default, though it's not perfect: some ads may occasionally slip through depending on the site.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule container">
+
+  <section class="tradeoffs container">
+    <h2>Trade-offs worth knowing</h2>
+    <p>Privacy comes with a few honest limitations. Here's what to expect so nothing surprises you.</p>
+
+    <div class="tradeoff">
+      <span class="tradeoff-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+      <div>
+        <h3>Search requests can be slower</h3>
+        <p>Because searches are routed through Startpage to shield your identity, they may take a little longer. Searching for something like <code>where is lisbon?</code> can take a moment, since the request has to pass through the privacy layer before results come back.</p>
+      </div>
+    </div>
+
+    <div class="tradeoff">
+      <span class="tradeoff-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13l1-8z"/></svg></span>
+      <div>
+        <h3>Direct visits stay instant</h3>
+        <p>Going straight to a known site like <code>www.youtube.com</code> loads immediately — no detour, no delay. Only searches that need the privacy layer take that extra step. The browser is fast; it's the anonymising request that adds a beat.</p>
+      </div>
+    </div>
+
+    <div class="tradeoff">
+      <span class="tradeoff-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3.5v5c0 4.6-3 7.8-7 9-4-1.2-7-4.4-7-9v-5L12 3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <div>
+        <h3>What you get in return</h3>
+        <p>That small delay buys real protection. In exchange, you get a browser where none of the following ever happen:</p>
+        <p style="margin-top:8px;">
+          · Your search history is never stored<br>
+          · No personal data collected<br>
+          · Zero tracking across websites
+        </p>
       </div>
     </div>
   </section>
