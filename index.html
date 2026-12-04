@@ -118,6 +118,30 @@ h1 em{font-style:italic;color:var(--gold-bright);}
   padding:1px 5px;border-radius:4px;color:var(--gold-bright);
 }
 
+/* ---------- Section: Community / Company ---------- */
+.community{padding:8px 0 40px;}
+.community h2{font-weight:500;font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em;}
+.community > p{color:var(--ink-dim);margin:0 0 24px;font-size:1rem;max-width:560px;}
+.community-links{display:flex;flex-direction:column;gap:0;}
+.community-link{
+  display:flex;align-items:center;gap:18px;
+  padding:22px 0;border-top:1px solid var(--rule-soft);
+  text-decoration:none;transition:background .2s ease;
+}
+.community-link:last-child{border-bottom:1px solid var(--rule-soft);}
+.community-link:hover .community-link-title{color:var(--gold-bright);}
+.community-link-icon{
+  flex:0 0 34px;color:var(--gold);display:grid;place-items:center;
+}
+.community-link-body{flex:1;min-width:0;}
+.community-link-title{
+  font-weight:600;font-size:1.02rem;letter-spacing:-.01em;
+  transition:color .2s ease;
+}
+.community-link-desc{color:var(--ink-dim);font-size:.94rem;margin-top:2px;}
+.community-link-arrow{flex:0 0 auto;color:var(--gold-dim);transition:transform .2s var(--ease),color .2s ease;}
+.community-link:hover .community-link-arrow{transform:translateX(4px);color:var(--gold-bright);}
+
 /* ---------- Quote ---------- */
 .quote-section{padding:76px 0;text-align:center;}
 blockquote{
@@ -157,6 +181,7 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
   .privacy-head{flex-direction:column;}
   .feature{grid-template-columns:28px 1fr;gap:12px;}
   .tradeoff{grid-template-columns:28px 1fr;gap:12px;}
+  .community-link{gap:12px;}
 }
 </style>
 </head>
@@ -264,6 +289,41 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
           · Zero tracking across websites
         </p>
       </div>
+    </div>
+  </section>
+
+  <hr class="rule container">
+
+  <section class="community container">
+    <h2>Join the community</h2>
+    <p>Have questions, feedback, or want to follow what's next? You're welcome to join us.</p>
+
+    <div class="community-links">
+      <a class="community-link" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
+        <span class="community-link-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.26a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.93 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
+        </span>
+        <span class="community-link-body">
+          <span class="community-link-title">Discord</span>
+          <span class="community-link-desc">Join our server for support, feedback and updates.</span>
+        </span>
+        <span class="community-link-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </span>
+      </a>
+
+      <a class="community-link" href="https://fc-cloud.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <span class="community-link-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        </span>
+        <span class="community-link-body">
+          <span class="community-link-title">More projects from FC Cloud</span>
+          <span class="community-link-desc">Would you like to see more projects that our company has? Visit fc-cloud.vercel.app.</span>
+        </span>
+        <span class="community-link-arrow">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14m0 0l-6-6m6 6l-6 6"/></svg>
+        </span>
+      </a>
     </div>
   </section>
 
