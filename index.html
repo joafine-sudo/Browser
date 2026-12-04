@@ -15,6 +15,7 @@
   --bg:#121110; --bg-2:#1a1815; --ink:#f2ede3; --ink-dim:#a9a192;
   --rule:rgba(242,237,227,.14); --rule-soft:rgba(242,237,227,.08);
   --gold:#caa33a; --gold-bright:#e3bd4f; --gold-dim:#8a6f26;
+  --discord:#5865F2; --discord-bright:#7289da;
   --ease:cubic-bezier(.19,1,.22,1);
 }
 *{box-sizing:border-box;}
@@ -40,7 +41,8 @@ header{
   background:linear-gradient(var(--bg) 60%, transparent);
 }
 .header-row{display:flex;align-items:center;justify-content:space-between;gap:16px;}
-.mark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem;letter-spacing:-.01em;}
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;}
+.mark{display:flex;align-items:center;gap:10px;font-weight:600;font-size:1rem;letter-spacing:-.01em;flex-shrink:0;}
 .mark svg{flex:0 0 auto;}
 .btn{
   display:inline-flex;align-items:center;gap:8px;white-space:nowrap;
@@ -50,9 +52,11 @@ header{
 }
 .btn:hover{transform:translateY(-2px);}
 .btn-gold{background:var(--gold);color:#1a1200;}
-.btn-gold:hover{background:var(--gold-bright);}
+.btn-gold:hover{background:var(--gold-bright);box-shadow:0 8px 22px rgba(202,163,58,.25);}
 .btn-ghost{background:transparent;border-color:var(--rule);color:var(--ink);}
-.btn-ghost:hover{border-color:var(--gold-dim);}
+.btn-ghost:hover{border-color:var(--gold-dim);background:rgba(202,163,58,.06);}
+.btn-discord{background:var(--discord);color:#fff;border-color:var(--discord);}
+.btn-discord:hover{background:var(--discord-bright);border-color:var(--discord-bright);box-shadow:0 8px 22px rgba(88,101,242,.35);}
 .btn-sm{padding:9px 14px;font-size:.85rem;}
 
 /* ---------- Hero ---------- */
@@ -118,52 +122,6 @@ h1 em{font-style:italic;color:var(--gold-bright);}
   padding:1px 5px;border-radius:4px;color:var(--gold-bright);
 }
 
-/* ---------- Section: Community / Company (buttons) ---------- */
-.community{padding:8px 0 40px;}
-.community h2{font-weight:500;font-size:1.5rem;margin:0 0 6px;letter-spacing:-.01em;}
-.community > p{color:var(--ink-dim);margin:0 0 24px;font-size:1rem;max-width:560px;}
-
-.community-actions{
-  display:flex;flex-wrap:wrap;gap:16px;
-}
-.community-btn{
-  display:inline-flex;align-items:center;gap:14px;
-  padding:16px 24px;border-radius:14px;text-decoration:none;
-  font-weight:600;font-size:.98rem;letter-spacing:-.01em;
-  border:1px solid transparent;cursor:pointer;
-  transition:transform .2s var(--ease), background .2s ease, border-color .2s ease, box-shadow .2s ease;
-  flex:1 1 260px;
-  box-shadow:0 0 0 rgba(202,163,58,0);
-}
-.community-btn:hover{
-  transform:translateY(-3px);
-  box-shadow:0 12px 30px rgba(0,0,0,.4);
-}
-.community-btn svg{flex:0 0 auto;}
-.community-btn-label{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
-.community-btn-label small{
-  font-weight:400;font-size:.82rem;color:var(--ink-dim);
-  margin-top:2px;white-space:normal;
-}
-.community-btn-gold{
-  background:var(--gold);color:#1a1200;
-  box-shadow:0 0 0 rgba(202,163,58,0), 0 8px 24px rgba(202,163,58,.18);
-}
-.community-btn-gold small{color:rgba(26,18,0,.7);}
-.community-btn-gold:hover{
-  background:var(--gold-bright);
-  box-shadow:0 12px 32px rgba(202,163,58,.35);
-}
-.community-btn-ghost{
-  background:var(--bg-2);border-color:var(--rule);color:var(--ink);
-}
-.community-btn-ghost:hover{
-  border-color:var(--gold-dim);
-  background:rgba(202,163,58,.06);
-  box-shadow:0 12px 32px rgba(0,0,0,.4);
-}
-.community-btn-ghost small{color:var(--ink-dim);}
-
 /* ---------- Quote ---------- */
 .quote-section{padding:76px 0;text-align:center;}
 blockquote{
@@ -195,6 +153,11 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
   *{animation:none !important;transition:none !important;}
   .hero-in{opacity:1;transform:none;}
 }
+@media (max-width:700px){
+  .header-row{flex-wrap:wrap;}
+  .header-actions{width:100%;justify-content:flex-start;}
+  .mark{width:100%;}
+}
 @media (max-width:560px){
   .hero{padding:46px 0 56px;}
   .privacy{padding:52px 0 48px;}
@@ -203,8 +166,8 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
   .privacy-head{flex-direction:column;}
   .feature{grid-template-columns:28px 1fr;gap:12px;}
   .tradeoff{grid-template-columns:28px 1fr;gap:12px;}
-  .community-actions{flex-direction:column;}
-  .community-btn{flex:1 1 auto;width:100%;}
+  .header-actions{gap:8px;}
+  .btn{padding:9px 12px;font-size:.82rem;}
 }
 </style>
 </head>
@@ -216,7 +179,20 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       Private Browser
     </span>
-    <a class="btn btn-gold btn-sm" href="https://github.com/joafine-sudo/Browser/releases/tag/browser" target="_blank" rel="noopener noreferrer">Download</a>
+    <div class="header-actions">
+      <a class="btn btn-discord btn-sm" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.26a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.93 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
+        Discord
+      </a>
+      <a class="btn btn-ghost btn-sm" href="https://fc-cloud.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+        Other Projects
+      </a>
+      <a class="btn btn-gold btn-sm" href="https://github.com/joafine-sudo/Browser/releases/tag/browser" target="_blank" rel="noopener noreferrer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v12m0 0l-5-5m5 5l5-5"/><path d="M5 19h14"/></svg>
+        Download
+      </a>
+    </div>
   </div>
 </header>
 
@@ -312,31 +288,6 @@ footer{border-top:1px solid var(--rule-soft);padding:30px 0;}
           · Zero tracking across websites
         </p>
       </div>
-    </div>
-  </section>
-
-  <hr class="rule container">
-
-  <section class="community container">
-    <h2>Join the community</h2>
-    <p>Have questions, feedback, or want to follow what's next? You're welcome to join us.</p>
-
-    <div class="community-actions">
-      <a class="community-btn community-btn-gold" href="https://discord.gg/We6xFMA8uY" target="_blank" rel="noopener noreferrer">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.93-1.52.07.07 0 0 0-.08.04c-.21.38-.45.87-.61 1.26a18.27 18.27 0 0 0-5.48 0 12.64 12.64 0 0 0-.62-1.26.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.93 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.05 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.29 1.22-1.99a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.89.08.08 0 0 1-.01-.13c.13-.1.25-.2.37-.3a.07.07 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.07.07 0 0 1 .08.01c.12.1.25.2.37.3a.08.08 0 0 1-.01.13c-.6.35-1.22.65-1.87.89a.08.08 0 0 0-.04.11c.36.7.77 1.36 1.22 1.99a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.05c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.95-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg>
-        <span class="community-btn-label">
-          Discord
-          <small>Join our server for support &amp; updates</small>
-        </span>
-      </a>
-
-      <a class="community-btn community-btn-ghost" href="https://fc-cloud.vercel.app/" target="_blank" rel="noopener noreferrer">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
-        <span class="community-btn-label">
-          More projects from FC Cloud
-          <small>Would you like to see more projects that our company has?</small>
-        </span>
-      </a>
     </div>
   </section>
 
